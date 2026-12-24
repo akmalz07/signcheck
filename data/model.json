@@ -1,0 +1,238 @@
+{
+ "lapisan": [
+  {
+   "nama": "w1",
+   "bentuk": [
+    5,
+    92,
+    96
+   ],
+   "mula": 0
+  },
+  {
+   "nama": "b1",
+   "bentuk": [
+    96
+   ],
+   "mula": 44160
+  },
+  {
+   "nama": "w2",
+   "bentuk": [
+    5,
+    96,
+    96
+   ],
+   "mula": 44256
+  },
+  {
+   "nama": "b2",
+   "bentuk": [
+    96
+   ],
+   "mula": 90336
+  },
+  {
+   "nama": "w3",
+   "bentuk": [
+    3,
+    96,
+    96
+   ],
+   "mula": 90432
+  },
+  {
+   "nama": "b3",
+   "bentuk": [
+    96
+   ],
+   "mula": 118080
+  },
+  {
+   "nama": "wo",
+   "bentuk": [
+    384,
+    50
+   ],
+   "mula": 118176
+  },
+  {
+   "nama": "bo",
+   "bentuk": [
+    50
+   ],
+   "mula": 137376
+  }
+ ],
+ "isyarat": [
+  {
+   "id": "PAIN / PAINFUL",
+   "bm": "Sakit",
+   "kumpulan": "Simptom",
+   "keluaran": 0,
+   "klip": 5,
+   "tepat": 0.93,
+   "tiga": 1.0
+  },
+  {
+   "id": "FEVER",
+   "bm": "Demam",
+   "kumpulan": "Simptom",
+   "keluaran": 1,
+   "klip": 5,
+   "tepat": 0.98,
+   "tiga": 1.0
+  },
+  {
+   "id": "COUGH",
+   "bm": "Batuk",
+   "kumpulan": "Simptom",
+   "keluaran": 2,
+   "klip": 5,
+   "tepat": 0.78,
+   "tiga": 0.81
+  },
+  {
+   "id": "BREATHE",
+   "bm": "Bernafas",
+   "kumpulan": "Simptom",
+   "keluaran": 8,
+   "klip": 5,
+   "tepat": 0.85,
+   "tiga": 0.92
+  },
+  {
+   "id": "ASTHMA",
+   "bm": "Asma",
+   "kumpulan": "Simptom",
+   "keluaran": 3,
+   "klip": 5,
+   "tepat": 0.77,
+   "tiga": 1.0
+  },
+  {
+   "id": "UPSET STOMACH / BLOATING",
+   "bm": "Perut kembung",
+   "kumpulan": "Simptom",
+   "keluaran": 5,
+   "klip": 5,
+   "tepat": 0.95,
+   "tiga": 1.0
+  },
+  {
+   "id": "DIARRHOEA",
+   "bm": "Cirit-birit",
+   "kumpulan": "Simptom",
+   "keluaran": 4,
+   "klip": 5,
+   "tepat": 0.7,
+   "tiga": 0.82
+  },
+  {
+   "id": "TIRED",
+   "bm": "Letih",
+   "kumpulan": "Simptom",
+   "keluaran": 11,
+   "klip": 5,
+   "tepat": 0.76,
+   "tiga": 0.93
+  },
+  {
+   "id": "BLOOD",
+   "bm": "Darah",
+   "kumpulan": "Simptom",
+   "keluaran": 7,
+   "klip": 5,
+   "tepat": 0.93,
+   "tiga": 1.0
+  },
+  {
+   "id": "FELL / FALL DOWN",
+   "bm": "Jatuh",
+   "kumpulan": "Kejadian",
+   "keluaran": 35,
+   "klip": 5,
+   "tepat": 0.98,
+   "tiga": 1.0
+  },
+  {
+   "id": "BURN",
+   "bm": "Melecur",
+   "kumpulan": "Kejadian",
+   "keluaran": 44,
+   "klip": 5,
+   "tepat": 0.88,
+   "tiga": 1.0
+  },
+  {
+   "id": "MENSTRUATION",
+   "bm": "Haid",
+   "kumpulan": "Keadaan",
+   "keluaran": 10,
+   "klip": 5,
+   "tepat": 0.76,
+   "tiga": 0.8
+  },
+  {
+   "id": "PREGNANT",
+   "bm": "Mengandung",
+   "kumpulan": "Keadaan",
+   "keluaran": 9,
+   "klip": 5,
+   "tepat": 0.91,
+   "tiga": 1.0
+  },
+  {
+   "id": "APPOINTMENT",
+   "bm": "Janji temu",
+   "kumpulan": "Urusan",
+   "keluaran": 18,
+   "klip": 5,
+   "tepat": 0.78,
+   "tiga": 0.85
+  },
+  {
+   "id": "REGISTER",
+   "bm": "Daftar",
+   "kumpulan": "Urusan",
+   "keluaran": 19,
+   "klip": 4,
+   "tepat": 0.97,
+   "tiga": 1.0
+  },
+  {
+   "id": "WHERE",
+   "bm": "Di mana",
+   "kumpulan": "Urusan",
+   "keluaran": 33,
+   "klip": 4,
+   "tepat": 0.99,
+   "tiga": 1.0
+  },
+  {
+   "id": "HELP / ASSIST",
+   "bm": "Tolong",
+   "kumpulan": "Urusan",
+   "keluaran": 21,
+   "klip": 3,
+   "tepat": 0.83,
+   "tiga": 0.98
+  },
+  {
+   "id": "DON'T UNDERSTAND",
+   "bm": "Tidak faham",
+   "kumpulan": "Urusan",
+   "keluaran": 24,
+   "klip": 5,
+   "tepat": 0.98,
+   "tiga": 1.0
+  }
+ ],
+ "ujian": {
+  "klip": 86,
+  "tepat": 0.884,
+  "tiga": 0.953,
+  "tepatKamera": 0.873,
+  "tigaKamera": 0.949
+ }
+}

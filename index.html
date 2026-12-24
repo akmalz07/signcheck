@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>IsyaratKlinik</title>
+<meta name="claude:search" content="Demo kaunter klinik yang mengecam 18 isyarat Bahasa Isyarat Malaysia (BIM) melalui kamera. Pesakit memberi isyarat, mengesahkan perkataan, dan staf membaca teksnya. Skrin dua bahagian biru dan putih, dengan kamus isyarat animasi dan keputusan ujian. Sign language recognition, BIM, hand tracking demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Demo pengecam Bahasa Isyarat Malaysia untuk kaunter klinik, terus dalam pelayar.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <a class="nama" href="#kaunter"><img src="favicon.svg" alt="" width="30" height="30">IsyaratKlinik</a>
+  <nav aria-label="Bahagian"><a href="#kamus">Kamus isyarat</a><a href="#ketepatan">Ketepatan</a><a href="#had">Had dan sumber</a></nav>
+</header>
+<p class="awas"><b>Demo sahaja.</b> Bukan alat perubatan yang diiktiraf dan bukan pengganti jurubahasa isyarat. Kecemasan: hubungi 999.</p>
+
+<main>
+<section id="kaunter" class="kaunter" aria-label="Kaunter">
+  <div class="pesakit">
+    <div class="tajuk"><h1>Pesakit</h1><p id="status" role="status">Pilih cara untuk bermula</p></div>
+    <div class="pentas" id="pentas">
+      <video id="video" playsinline muted></video>
+      <canvas id="lapis" aria-hidden="true"></canvas>
+      <canvas id="contohBesar" aria-hidden="true"></canvas>
+      <div class="balasan" id="balasan" hidden><span>Staf bertanya</span><strong id="balasanTeks"></strong><button id="tutupBalasan" class="kuning">Faham, saya jawab</button></div>
+      <span class="rakam" id="rakam" hidden>Merakam isyarat</span>
+    </div>
+    <div class="kawal" id="kawal">
+      <button id="mula" class="kuning">Mula kamera</button>
+      <label class="butang" for="fail">Guna video<input type="file" id="fail" accept="video/*"></label>
+      <label class="pilih" for="contoh"><span>Cuba contoh</span><select id="contoh"></select></label>
+    </div>
+    <div class="sah" id="sah" hidden>
+      <h2 id="sahTajuk">Adakah ini maksud anda?</h2>
+      <div id="pilihan" class="pilihan"></div>
+      <div class="baris"><button id="ulang">Bukan, ulang isyarat</button><button id="senarai">Pilih daripada senarai</button></div>
+      <div id="semua" class="semua" hidden></div>
+    </div>
+    <p class="nota" id="nota">Angkat tangan, buat satu isyarat, kemudian turunkan tangan. Video diproses pada peranti ini dan tidak dihantar.</p>
+  </div>
+
+  <div class="staf">
+    <div class="tajuk"><h1>Staf kaunter</h1><button id="baharu">Pesakit baharu</button></div>
+    <div class="slip" aria-live="polite">
+      <p class="kosong" id="kosong">Perkataan muncul di sini selepas pesakit mengesahkannya.</p>
+      <ol id="mesej"></ol>
+    </div>
+    <h2>Balas kepada pesakit</h2>
+    <div class="balas" id="balas"></div>
+    <form id="tulis"><label for="teks">Tulis balasan</label><input id="teks" maxlength="80" autocomplete="off"><button>Papar</button></form>
+  </div>
+</section>
+
+<section id="kamus" class="jalur putih">
+  <h2>18 isyarat yang dikenali</h2>
+  <p>Tekan satu isyarat untuk melihat pergerakannya. Setiap rangka ialah rakaman penutur asli BIM yang pekak, dan dipaparkan seperti cermin.</p>
+  <div id="grid" class="grid"></div>
+</section>
+
+<section id="ketepatan" class="jalur biru">
+  <h2>Betul pada cubaan pertama bagi <span id="k1"></span> klip ujian</h2>
+  <div class="angka">
+    <p><strong id="k2"></strong> tekaan pertama betul</p>
+    <p><strong id="k3"></strong> isyarat betul ada dalam tiga pilihan</p>
+    <p><strong>5</strong> penutur, setiap seorang diuji tanpa pernah dilihat model</p>
+  </div>
+  <p>Inilah sebabnya pesakit mesti mengesahkan dahulu: model masih tersilap, dan staf tidak patut bertindak atas tekaan. Bar menunjukkan tekaan pertama yang betul apabila sudut kamera dan tangan yang terlindung disimulasikan.</p>
+  <div id="bar" class="bar"></div>
+  <p class="kecil">Ujian ini menggunakan rakaman gerakan 3D, bukan video kamera sebenar. Ketepatan melalui kamera belum diukur dan dijangka lebih rendah. Set 18 isyarat ini dipilih selepas melihat keputusan awal 50 isyarat, jadi angkanya sedikit optimistik. Model yang dipasang dilatih semula dengan kelima-lima penutur.</p>
+</section>
+
+<section id="had" class="jalur putih dua">
+  <div>
+    <h2>Had yang perlu diketahui</h2>
+    <ul>
+      <li>Satu isyarat pada satu masa. Ayat BIM, mimik muka dan gerak mulut tidak difahami.</li>
+      <li>Perkataan sahaja, bukan diagnosis. "Sakit" tidak memberitahu di mana atau sejak bila.</li>
+      <li>Data latihan datang daripada lima penutur, jadi gaya isyarat lain mungkin tidak dikenali.</li>
+      <li>Belum disemak oleh komuniti pekak atau petugas klinik. Itu langkah wajib sebelum digunakan dengan pesakit sebenar.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Sumber</h2>
+    <p>Isyarat dan rangka: <a href="https://huggingface.co/datasets/mysigner/MySign">MySign</a> (Shen dll., Monash University Malaysia, NeurIPS 2026), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Label merujuk BIM Sign Bank oleh Persekutuan Orang Pekak Malaysia. Rangka di sini diubah kepada 2D. Model dan rangka dikongsi di bawah lesen yang sama, untuk kegunaan bukan komersial.</p>
+    <p>Pengesan tangan dan badan: MediaPipe (Apache 2.0). Fon: Atkinson Hyperlegible.</p>
+    <p>37 daripada 250 klip yang dimuat turun ialah salinan tepat yang dilabel sebagai penutur berbeza. Salinan itu dibuang sebelum latihan supaya markah tidak melambung.</p>
+  </div>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
