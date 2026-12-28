@@ -1,4 +1,4 @@
-# IsyaratKlinik
+# SignCheck
 
 Demo kaunter klinik yang mengecam 18 isyarat Bahasa Isyarat Malaysia (BIM) melalui kamera, terus dalam pelayar. Pesakit memberi isyarat, mengesahkan perkataan, barulah staf nampak teksnya.
 

@@ -1,1 +1,1 @@
-{"name":"isyaratklinik","private":true,"type":"module","scripts":{"test":"node --test scripts/uji.mjs"}}
+{"name":"signcheck","private":true,"type":"module","scripts":{"test":"node --test scripts/uji.mjs"}}

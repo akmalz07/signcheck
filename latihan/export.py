@@ -1,7 +1,7 @@
 import sys;sys.path.insert(0,'/home/user/work');sys.argv=['x']
 from train import *; from vocab import V
 from collections import Counter
-O='/home/user/isyaratklinik/data/'
+O='/home/user/signcheck/data/'
 z=np.load('/home/user/work/final2.npz');P={k:z[k] for k in z.files}
 order=['w1','b1','w2','b2','w3','b3','wo','bo'];off=0;m=[]
 with open(O+'model.bin','wb') as f:
@@ -30,4 +30,4 @@ for v,g in zip(V,tg):
     i32=np.linspace(0,39,32);i32=np.floor(i32+.5).astype(int)
     l=np.asarray(fwd({k:jnp.array(a) for k,a in P.items()},feat(jnp.array(q[i32]/1000.),jnp.array(vis[i32],jnp.float32))[None]))[0]
     fx.append(dict(id=v[0],logit=[round(float(a),4) for a in l])); print(v[1],N[int(l.argmax())]==v[0],round(float(sm(l)[g]),2),end=' | ')
-json.dump(ex,open(O+'contoh.json','w'),separators=(',',':'));json.dump(fx,open('/home/user/isyaratklinik/scripts/rujukan.json','w'))
+json.dump(ex,open(O+'contoh.json','w'),separators=(',',':'));json.dump(fx,open('/home/user/signcheck/scripts/rujukan.json','w'))
