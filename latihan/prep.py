@@ -2,7 +2,7 @@
 import numpy as np,glob
 F=['thumb','index','middle','ring','pinky']
 X=[];Y=[];S=[];names=[];seen={};dups=[];act=[]
-fs=sorted(glob.glob('/home/user/data/tracks/*.npz'))
+fs=sorted(glob.glob('/home/user/data/tracks2/*.npz'))
 for f in fs:
     d=np.load(f); n=list(d['names']);P=d['P'];R=d['R'];i=n.index;h=P.tobytes()
     g=str(d['gloss'])
@@ -26,7 +26,7 @@ for f in fs:
     act.append((g,f[-5],a,b,len(Q)))
     t=np.linspace(a,b,64); lo=np.floor(t).astype(int);hi=np.minimum(lo+1,len(Q)-1);fr=(t-lo)[:,None,None]
     X.append(Q[lo]*(1-fr)+Q[hi]*fr);Y.append(names.index(g));S.append(int(f[-5]))
-np.savez('/home/user/work/set.npz',X=np.array(X,'f4'),Y=Y,S=S,names=names)
+np.savez('/home/user/work/set2.npz',X=np.array(X,'f4'),Y=Y,S=S,names=names)
 print(len(X),'unique;',len(dups),'dups; cross-gloss:',[d for d in dups if d[0]!=d[2][0]]); 
 u=np.bincount(Y); print({n:int(k) for n,k in zip(names,u) if k<4})
 print('active frac',np.mean([(b-a)/l for *_,a,b,l in act]), 'whole-clip never up:',[x for x in act if x[2]==0 and x[3]==x[4]-1][:8])

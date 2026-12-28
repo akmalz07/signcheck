@@ -52,16 +52,16 @@
    "nama": "wo",
    "bentuk": [
     384,
-    50
+    150
    ],
    "mula": 118176
   },
   {
    "nama": "bo",
    "bentuk": [
-    50
+    150
    ],
-   "mula": 137376
+   "mula": 175776
   }
  ],
  "isyarat": [
@@ -72,7 +72,7 @@
    "keluaran": 0,
    "klip": 5,
    "tepat": 0.93,
-   "tiga": 1.0
+   "tiga": 0.99
   },
   {
    "id": "FEVER",
@@ -80,7 +80,7 @@
    "kumpulan": "Simptom",
    "keluaran": 1,
    "klip": 5,
-   "tepat": 0.98,
+   "tepat": 0.95,
    "tiga": 1.0
   },
   {
@@ -89,8 +89,8 @@
    "kumpulan": "Simptom",
    "keluaran": 2,
    "klip": 5,
-   "tepat": 0.78,
-   "tiga": 0.81
+   "tepat": 0.8,
+   "tiga": 0.82
   },
   {
    "id": "BREATHE",
@@ -98,8 +98,8 @@
    "kumpulan": "Simptom",
    "keluaran": 8,
    "klip": 5,
-   "tepat": 0.85,
-   "tiga": 0.92
+   "tepat": 0.84,
+   "tiga": 0.98
   },
   {
    "id": "ASTHMA",
@@ -107,7 +107,7 @@
    "kumpulan": "Simptom",
    "keluaran": 3,
    "klip": 5,
-   "tepat": 0.77,
+   "tepat": 0.86,
    "tiga": 1.0
   },
   {
@@ -116,7 +116,7 @@
    "kumpulan": "Simptom",
    "keluaran": 5,
    "klip": 5,
-   "tepat": 0.95,
+   "tepat": 0.97,
    "tiga": 1.0
   },
   {
@@ -125,8 +125,8 @@
    "kumpulan": "Simptom",
    "keluaran": 4,
    "klip": 5,
-   "tepat": 0.7,
-   "tiga": 0.82
+   "tepat": 0.78,
+   "tiga": 0.92
   },
   {
    "id": "TIRED",
@@ -134,8 +134,8 @@
    "kumpulan": "Simptom",
    "keluaran": 11,
    "klip": 5,
-   "tepat": 0.76,
-   "tiga": 0.93
+   "tepat": 0.71,
+   "tiga": 0.96
   },
   {
    "id": "BLOOD",
@@ -143,8 +143,8 @@
    "kumpulan": "Simptom",
    "keluaran": 7,
    "klip": 5,
-   "tepat": 0.93,
-   "tiga": 1.0
+   "tepat": 0.79,
+   "tiga": 0.88
   },
   {
    "id": "FELL / FALL DOWN",
@@ -152,7 +152,7 @@
    "kumpulan": "Kejadian",
    "keluaran": 35,
    "klip": 5,
-   "tepat": 0.98,
+   "tepat": 1.0,
    "tiga": 1.0
   },
   {
@@ -161,7 +161,7 @@
    "kumpulan": "Kejadian",
    "keluaran": 44,
    "klip": 5,
-   "tepat": 0.88,
+   "tepat": 0.87,
    "tiga": 1.0
   },
   {
@@ -170,7 +170,7 @@
    "kumpulan": "Keadaan",
    "keluaran": 10,
    "klip": 5,
-   "tepat": 0.76,
+   "tepat": 0.64,
    "tiga": 0.8
   },
   {
@@ -179,7 +179,7 @@
    "kumpulan": "Keadaan",
    "keluaran": 9,
    "klip": 5,
-   "tepat": 0.91,
+   "tepat": 0.84,
    "tiga": 1.0
   },
   {
@@ -188,8 +188,8 @@
    "kumpulan": "Urusan",
    "keluaran": 18,
    "klip": 5,
-   "tepat": 0.78,
-   "tiga": 0.85
+   "tepat": 0.74,
+   "tiga": 0.8
   },
   {
    "id": "REGISTER",
@@ -197,7 +197,7 @@
    "kumpulan": "Urusan",
    "keluaran": 19,
    "klip": 4,
-   "tepat": 0.97,
+   "tepat": 0.99,
    "tiga": 1.0
   },
   {
@@ -211,7 +211,7 @@
   },
   {
    "id": "HELP / ASSIST",
-   "bm": "Tolong",
+   "bm": "Bantu",
    "kumpulan": "Urusan",
    "keluaran": 21,
    "klip": 3,
@@ -230,9 +230,9 @@
  ],
  "ujian": {
   "klip": 86,
-  "tepat": 0.884,
+  "tepat": 0.907,
   "tiga": 0.953,
-  "tepatKamera": 0.873,
-  "tigaKamera": 0.949
+  "tepatKamera": 0.859,
+  "tigaKamera": 0.95
  }
 }

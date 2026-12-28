@@ -3,7 +3,9 @@ sys.path.insert(0,'/home/user/work')
 from fbx import *
 from concurrent.futures import ProcessPoolExecutor
 G='''PAIN / PAINFUL|FEVER|COUGH|ASTHMA|DIARRHOEA|UPSET STOMACH / BLOATING|INJURY|BLOOD|BREATHE|PREGNANT|MENSTRUATION|TIRED|WEAK|INFECTION|DOCTOR|NURSE|DRUG|OPERATION|APPOINTMENT|REGISTER|INSURANCE|HELP / ASSIST|NO|UNDERSTAND|DON'T UNDERSTAND|1 DAY|1 WEEK|1 MONTH|WATER|DRINK|EAT / FOOD|SLEEP|WAIT|WHERE|DEAF|FELL / FALL DOWN|ACCIDENT|WALK|COLD|STRESS|WORRIED|SWEAT|PATIENT|CANCER|BURN|THIRSTY|HUNGRY|PROBLEM|DEFECATE|SIGN LANGUAGE'''.split('|')
-OUT='/home/user/data/tracks'; os.makedirs(OUT,exist_ok=True)
+import random as _r
+_all=sorted({r['gloss'] for r in csv.DictReader(open('/home/user/data/mysign/metadata.csv'))}-set(G)); _r.Random(0).shuffle(_all); G=G+_all[:100]
+OUT='/home/user/data/tracks2'; os.makedirs(OUT,exist_ok=True)
 T=46186158000
 def rot(e):
     x,y,z=np.radians(e).T; c,s=np.cos,np.sin; O=np.zeros_like(x);I=np.ones_like(x)
@@ -44,7 +46,7 @@ def tracks(b,fps=30):
     P=np.stack([w(inv[n])[1] for n in names],1); R=np.stack([w(inv[n])[0] for n in names],1)
     return names,P.astype('f4'),R.astype('f4')
 def job(a):
-    f,g,s=a; o=f"{OUT}/{G.index(g):02d}_{s[-1]}.npz"
+    f,g,s=a; o=f"{OUT}/{G.index(g):03d}_{s[-1]}.npz"
     if os.path.exists(o): return
     for _ in range(4):
         b=subprocess.run(['curl','-sSLf','https://huggingface.co/datasets/mysigner/MySign/resolve/main/'+urllib.parse.quote(f)],capture_output=True).stdout
@@ -56,6 +58,6 @@ def job(a):
 if __name__=='__main__':
     rows=[(r['file_name'],r['gloss'],r['signer_id']) for r in csv.DictReader(open('/home/user/data/mysign/metadata.csv')) if r['gloss'] in G]
     print(len(rows),set(G)-{r[1] for r in rows})
-    with ProcessPoolExecutor(6) as ex:
+    with ProcessPoolExecutor(8) as ex:
         for r in ex.map(job,rows):
             if r: print(r)

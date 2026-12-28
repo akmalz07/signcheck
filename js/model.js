@@ -51,7 +51,7 @@ export function logit(m, klip) {
   for (let c = 0; c < H; c++) z.push(h.reduce((s, r) => s + r[c], 0) / h.length);
   return Array.from({ length: C }, (_, c) => z.reduce((s, v, i) => s + v * w.wo[i * C + c], w.bo[c]));
 }
-// Rangkaian dilatih dengan 50 isyarat; 32 yang lain berfungsi sebagai "bukan dalam senarai".
+// Rangkaian dilatih dengan 150 isyarat; 132 yang lain berfungsi sebagai "bukan dalam senarai".
 export const AMBANG = .4;
 export function kecam(m, klip) {
   const l = logit(m, klip), mx = Math.max(...l), e = l.map(v => Math.exp(v - mx)), s = e.reduce((a, b) => a + b);

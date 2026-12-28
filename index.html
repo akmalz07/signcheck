@@ -68,7 +68,14 @@
   </div>
   <p>Inilah sebabnya pesakit mesti mengesahkan dahulu: model masih tersilap, dan staf tidak patut bertindak atas tekaan. Bar menunjukkan tekaan pertama yang betul apabila sudut kamera dan tangan yang terlindung disimulasikan.</p>
   <div id="bar" class="bar"></div>
-  <p class="kecil">Ujian ini menggunakan rakaman gerakan 3D, bukan video kamera sebenar. Ketepatan melalui kamera belum diukur dan dijangka lebih rendah. Set 18 isyarat ini dipilih selepas melihat keputusan awal 50 isyarat, jadi angkanya sedikit optimistik. Model yang dipasang dilatih semula dengan kelima-lima penutur.</p>
+  <h3>Dengan data kamera sebenar</h3>
+  <p>Bar dan angka di atas datang daripada rakaman gerakan 3D. Model yang dipasang di sini juga diuji pada titik tangan daripada kamera biasa, daripada <a href="https://huggingface.co/datasets/PishangShedappp/malaysian-sign-language-dataset-v1">set data BIM lain</a> yang tidak pernah digunakan untuk latihan. Hanya dua daripada 18 isyarat ada dalam set itu.</p>
+  <div class="angka">
+    <p><strong>21/21</strong> "Sakit" dikecam dengan yakin</p>
+    <p><strong>72/72</strong> "Di mana" ada dalam tiga pilihan, 41 dengan yakin</p>
+    <p><strong>15%</strong> isyarat di luar senarai tersalah diterima (111 daripada 727), 62 daripadanya isyarat "polis"</p>
+  </div>
+  <p class="kecil">Enam belas isyarat lain belum diuji dengan kamera. Bilangan penutur dalam set data kamera itu tidak dinyatakan. Set 18 isyarat dipilih selepas melihat keputusan awal 50 isyarat, jadi angka rakaman 3D sedikit optimistik.</p>
 </section>
 
 <section id="had" class="jalur putih dua">
@@ -84,8 +91,8 @@
   <div>
     <h2>Sumber</h2>
     <p>Isyarat dan rangka: <a href="https://huggingface.co/datasets/mysigner/MySign">MySign</a> (Shen dll., Monash University Malaysia, NeurIPS 2026), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Label merujuk BIM Sign Bank oleh Persekutuan Orang Pekak Malaysia. Rangka di sini diubah kepada 2D. Model dan rangka dikongsi di bawah lesen yang sama, untuk kegunaan bukan komersial.</p>
-    <p>Pengesan tangan dan badan: MediaPipe (Apache 2.0). Fon: Atkinson Hyperlegible.</p>
-    <p>37 daripada 250 klip yang dimuat turun ialah salinan tepat yang dilabel sebagai penutur berbeza. Salinan itu dibuang sebelum latihan supaya markah tidak melambung.</p>
+    <p>Ujian kamera: malaysian-sign-language-dataset-v1 oleh PishangShedappp (MIT). Pengesan tangan dan badan: MediaPipe (Apache 2.0). Fon: Atkinson Hyperlegible.</p>
+    <p>113 daripada 750 klip yang dimuat turun ialah salinan tepat yang dilabel sebagai penutur berbeza. Salinan itu dibuang sebelum latihan supaya markah tidak melambung.</p>
   </div>
 </section>
 </main>

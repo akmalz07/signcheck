@@ -1,6 +1,6 @@
 import sys,json,time,numpy as np,jax,jax.numpy as jnp,optax
 from jax import random as jr
-d=np.load('/home/user/work/set.npz'); X=jnp.array(d['X']);Y=np.array(d['Y']);S=np.array(d['S']);N=list(d['names'])
+d=np.load('/home/user/work/set2.npz'); X=jnp.array(d['X']);Y=np.array(d['Y']);S=np.array(d['S']);N=list(d['names'])
 LH=jnp.arange(5,26);RH=jnp.arange(26,47);T=32
 SW=jnp.array([1,0,2,4,3]+list(range(26,47))+list(range(5,26)))
 def feat(p,vis):  # p (T,47,2) image coords (isotropic), vis (T,2) hands -> (T,F). Mirrored exactly in js/model.js
@@ -52,7 +52,7 @@ def fwd(p,x,key=None):
     z=jnp.concatenate([h[:,:6].max(1),h[:,5:11].max(1),h[:,10:].max(1),h.mean(1)],-1)
     if key is not None: z=z*jr.bernoulli(jr.fold_in(key,9),.6,z.shape)/.6
     return z@p['wo']+p['bo']
-def fit(tr,seed=0,steps=1500,B=128):
+def fit(tr,seed=0,steps=2400,B=128):
     P=init(jr.PRNGKey(seed)); op=optax.adamw(optax.cosine_onecycle_schedule(steps,4e-3),weight_decay=1e-2);o=op.init(P)
     Xt,Yt=X[tr],jnp.array(Y[tr]); cnt=np.bincount(Y[tr],minlength=C); pr=jnp.array(1/cnt[Y[tr]]);pr=pr/pr.sum()
     @jax.jit
@@ -70,4 +70,4 @@ if __name__=='__main__':
     lg=np.asarray(fwd(P,jax.vmap(clean)(X[te])))
     # harder: simulated camera on the held-out signer
     la=np.stack([np.asarray(fwd(P,jax.vmap(aug)(jr.split(jr.PRNGKey(77+r),len(te)),X[te]))) for r in range(20)])
-    np.savez(f'/home/user/work/fold{sg}.npz',te=te,lg=lg,la=la); print(sg,'loss',round(l,3),'acc50 clean',(lg.argmax(1)==Y[te]).mean().round(3),'aug',(la.argmax(-1)==Y[te]).mean().round(3),round(time.time()-t0),'s')
+    np.savez(f'/home/user/work/fold2_{sg}.npz',te=te,lg=lg,la=la); print(sg,'loss',round(l,3),'acc50 clean',(lg.argmax(1)==Y[te]).mean().round(3),'aug',(la.argmax(-1)==Y[te]).mean().round(3),round(time.time()-t0),'s')

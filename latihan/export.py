@@ -2,7 +2,7 @@ import sys;sys.path.insert(0,'/home/user/work');sys.argv=['x']
 from train import *; from vocab import V
 from collections import Counter
 O='/home/user/isyaratklinik/data/'
-z=np.load('/home/user/work/final.npz');P={k:z[k] for k in z.files}
+z=np.load('/home/user/work/final2.npz');P={k:z[k] for k in z.files}
 order=['w1','b1','w2','b2','w3','b3','wo','bo'];off=0;m=[]
 with open(O+'model.bin','wb') as f:
     for k in order: a=P[k].astype('<f4');f.write(a.tobytes());m.append(dict(nama=k,bentuk=list(a.shape),mula=off));off+=a.size
@@ -12,7 +12,7 @@ sm=lambda l:np.exp(l-l.max(-1,keepdims=True))/np.exp(l-l.max(-1,keepdims=True)).
 T1={i:[] for i in range(18)};T3={i:[] for i in range(18)};n=Counter()
 c1=[];c3=[]
 for s in range(1,6):
-    f=np.load(f'/home/user/work/fold{s}.npz')
+    f=np.load(f'/home/user/work/fold2_{s}.npz')
     for j,t in enumerate(f['te']):
         if Y[t] not in tg: continue
         k=tg.index(Y[t]);n[k]+=1
